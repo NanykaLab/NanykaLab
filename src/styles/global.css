@@ -3,7 +3,9 @@
   --deep: #0f4470;
   --lagoon: #1fa6a2;
   --foam: #f6f3ea;
-  --coral: #ff6b4a;
+  --paper: #ebdfc8;
+  --ink: #1b1310;
+  --cut-font: 'Londrina Solid', 'Archivo Variable', system-ui, sans-serif;
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
   color-scheme: dark;
 }
@@ -20,10 +22,10 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--foam); outline-offset: 4px; border-radius: 4px; }
 
-h1, h2, h3, .mark { font-stretch: 125%; font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 5.5vw, 5.75rem); }
-h2 { font-size: clamp(2.25rem, 4.2vw, 4.5rem); }
-h3 { font-size: clamp(1.875rem, 3.5vw, 3.5rem); }
+/* Titles are cut from the same paper as the logo: its cream, and letters like its own */
+h1, h2, h3 { font-family: var(--cut-font); font-weight: 900; text-transform: uppercase; color: var(--paper); letter-spacing: 0.005em; line-height: 0.96; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 7vw, 7rem); }
+h2 { font-size: clamp(3rem, 6vw, 6.5rem); }
 
 /* Header */
 .top {
@@ -33,29 +35,69 @@ h3 { font-size: clamp(1.875rem, 3.5vw, 3.5rem); }
   pointer-events: none;
 }
 .top a { pointer-events: auto; text-decoration: none; padding: 0.6rem 0; }
-.mark { font-size: 1.25rem; }
-.skip { font-weight: 550; text-shadow: 0 1px 10px rgb(16 38 59 / 0.7); }
-.skip:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.top .mark { padding: 0; }
+.mark img { width: clamp(4.25rem, 6.6vw, 6.5rem); height: auto; rotate: -3deg; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+a.mark:hover img { transform: rotate(-6deg) scale(1.05); }
+/* "All games": a scrap of the logo's cut paper, with the robot's eyes. src/scripts/cards.ts lets them follow the pointer. */
+.top .skip {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 1.25rem 0.75rem 1.05rem;
+  background: var(--paper); color: var(--ink); clip-path: polygon(3% 9%, 41% 0, 97% 6%, 100% 58%, 96% 96%, 52% 100%, 5% 93%, 0 44%);
+  font: 900 1.4rem/1 var(--cut-font); letter-spacing: 0.02em; text-transform: uppercase;
+  rotate: -2.5deg; transition: rotate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.6), scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.6);
+}
+.skip:hover { rotate: 1.5deg; scale: 1.07; }
+.skip:active { scale: 0.96; }
+.skip:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ink); }
+.eyes { display: flex; gap: 0.28rem; }
+.eyes i { position: relative; width: 0.72rem; height: 0.95rem; border-radius: 50%; background: var(--ink); overflow: hidden; }
+.eyes i + i { width: 0.6rem; height: 0.8rem; margin-top: 0.1rem; }
+.eyes i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.26rem; height: 0.26rem; margin: -0.13rem; border-radius: 50%; background: var(--paper); translate: calc(var(--ex, -0.6) * 0.13rem) calc(var(--ey, 0.4) * 0.2rem); }
+.motion-on .eyes i { animation: blink 4.6s 2s infinite; }
+@keyframes blink { 0%, 5%, 100% { transform: none; } 2.5% { transform: scaleY(0.08); } }
 
 /* Words */
 .words p { margin-top: 1.25rem; max-width: 36ch; font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); line-height: 1.5; }
 .words h2 img { width: min(26rem, 78%); }
 .words h2 .pixel { width: min(337px, 78%); }
 .words .soon { font-weight: 650; }
+
+/* Buttons: a solid key that can be pressed. Each game sets its own colours. */
 .button {
-  display: inline-block; padding: 0.95rem 1.75rem;
-  background: var(--coral); color: var(--navy); border-radius: 0.6rem;
-  font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
-  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4), background-color 0.2s;
+  --face: var(--paper); --edge: #9c8d72; --label: var(--ink);
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; gap: 0.6em;
+  padding: 0.8rem 1.5rem 0.85rem; border-radius: 0.35rem 0.7rem 0.4rem 0.8rem / 0.7rem 0.4rem 0.8rem 0.35rem;
+  background: var(--face); color: var(--label);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 0 var(--edge), 0 10px 22px rgb(5 14 24 / 0.35);
+  font: 900 1.5rem/1.1 var(--cut-font); letter-spacing: 0.025em; text-decoration: none; text-shadow: none;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.5), box-shadow 0.22s;
 }
-.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.9rem; }
-.button.quiet { background: var(--foam); }
-.button:hover { transform: translateY(-3px); background: #ff8264; }
-.button.quiet:hover { background: #fff; }
-.button:active { transform: translateY(0); }
+.button svg { width: 0.85em; height: 0.85em; flex: none; fill: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
+/* The band of light that crosses the button */
+.button::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 45%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.3), transparent); transform: translateX(-130%); }
+.button:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 7px 0 var(--edge), 0 18px 30px rgb(5 14 24 / 0.45); }
+.button:hover svg { transform: scale(1.2); }
+.button:hover .down { transform: translateY(3px); }
+.button:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 1px 0 var(--edge), 0 3px 8px rgb(5 14 24 / 0.35); transition-duration: 0.06s; }
+.motion-on .button:hover::before { transform: translateX(330%); transition: transform 0.7s ease-out; }
+[data-game='hearthold'] .button { --face: #d3b27a; --edge: #7f6539; }
+[data-game='hearthold'] .button + .button { --face: #57507c; --edge: #322d4d; --label: #f3ecdf; }
+[data-game='saigon-cart-clash'] .button { --face: #b0472f; --edge: #642314; --label: #fbf0df; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.9rem; }
+.actions.small { margin-top: 1.1rem; gap: 0.8rem; }
+.small .button { padding: 0.6rem 1.1rem 0.65rem; font-size: 1.3rem; }
+
+/* Buttons pop in when their game takes the screen; the first one catches the light now and then. */
+.motion-on .words .button { opacity: 0; }
+.motion-on .words.live .button { opacity: 1; animation: pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards; }
+.motion-on .words.live .button + .button { animation-delay: 0.1s; }
+.motion-on #start::before, .motion-on .words.live .button::before { animation: glint 8s 1.6s ease-in-out infinite; }
+.motion-on .words.live .button + .button::before { animation-delay: 1.45s; }
+@keyframes pop { from { opacity: 0; transform: translateY(18px) scale(0.85); } }
+@keyframes glint { 0% { transform: translateX(-130%); } 18%, 100% { transform: translateX(330%); } }
 
 /* Plain document: no motion */
-.stage { position: relative; display: grid; gap: clamp(3rem, 7vw, 5.5rem); padding: 7rem var(--gutter) 5rem; }
+.stage { position: relative; display: grid; gap: clamp(3rem, 7vw, 5.5rem); padding: 9rem var(--gutter) 5rem; }
 .lines span { display: block; }
 .lines br { display: none; }
 .strip { grid-row: 2; }
@@ -71,7 +113,7 @@ html:not(.motion-on) #saigon-cart-clash .scene-in { display: none; }
 /* The opening: a stage cut into three slanted panels. src/scripts/opening.ts moves the cuts. */
 .motion-on .opening { height: 720vh; }
 .motion-on .stage {
-  --strip: 7rem; --floor: calc(100svh - var(--strip)); --lean: calc(var(--floor) * 0.0575);
+  --strip: 5rem; --floor: calc(100svh - var(--strip)); --lean: calc(var(--floor) * 0.0575);
   position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; overflow: hidden; overflow: clip; background: var(--navy);
 }
 .motion-on .scene { position: absolute; inset: 0; display: block; }
@@ -93,32 +135,36 @@ html:not(.motion-on) #saigon-cart-clash .scene-in { display: none; }
 .motion-on #hearthold .art { transform: translateX(-59%); }
 .motion-on .film { position: absolute; top: 0; bottom: 0; left: 53%; width: 47%; mask-image: linear-gradient(90deg, transparent, #000 24%); }
 .motion-on .film > :is(img, video) { object-position: 50% 14%; }
-.motion-on #saigon-cart-clash .back { object-position: 50% 78%; filter: brightness(1.2) saturate(1.7) contrast(1.08); }
+.motion-on #hearthold .back { filter: saturate(0.72) brightness(0.9); }
+.motion-on #saigon-cart-clash .back { object-position: 50% 78%; filter: brightness(1.06) saturate(1.95) contrast(1.26); }
 .motion-on #market { display: block; opacity: 0; transition: opacity 0.6s; }
 .motion-on #market.ready { opacity: 1; }
 .motion-on #island-tycoon .art { transform: translateX(15%); }
+.motion-on #island-tycoon .art > * { filter: saturate(1.08) brightness(0.95) contrast(1.08); }
 
-.motion-on .lines { position: absolute; z-index: 3; inset: auto 0 calc(var(--strip) + clamp(1.25rem, 3.5vh, 2.5rem)); pointer-events: none; font-size: clamp(1.75rem, 3.5vw, 4.25rem); }
+.motion-on .lines { position: absolute; z-index: 3; inset: auto 0 calc(var(--strip) + clamp(1.25rem, 3.5vh, 2.5rem)); pointer-events: none; font-size: clamp(1.9rem, 3.8vw, 4.75rem); }
 .motion-on .lines br { display: inline; }
-.motion-on .lines span { position: absolute; bottom: 0; left: var(--gutter); text-shadow: 0 2px 3px rgb(16 38 59 / 0.55), 0 4px 34px rgb(16 38 59 / 0.9); animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-.motion-on .lines span:nth-of-type(2) { left: 33.5%; animation-delay: 0.09s; }
-.motion-on .lines span:nth-of-type(3) { left: 66.5%; animation-delay: 0.18s; }
+.motion-on .lines span { position: absolute; bottom: 0; left: var(--gutter); text-shadow: 0 0.04em 0 var(--ink), 0 2px 10px rgb(16 38 59 / 0.8), 0 4px 34px rgb(16 38 59 / 0.9); animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.motion-on .lines span:nth-of-type(2) { left: calc(33.333% + 1rem); animation-delay: 0.09s; }
+.motion-on .lines span:nth-of-type(3) { left: calc(66.667% + 1rem); animation-delay: 0.18s; }
 @keyframes rise { from { transform: translateY(1.1em); opacity: 0; } }
 
 .motion-on .strip { position: absolute; z-index: 3; inset: auto 0 0; height: var(--strip); padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-.motion-on .strip .button { margin: 0; flex: none; }
+.motion-on .strip .button { margin: 0; flex: none; padding: 0.6rem 1.15rem 0.65rem; font-size: 1.35rem; }
+.motion-on .strip p { font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); line-height: 1.35; }
 
 /* Shade under the words, so they read on any picture */
 .motion-on .scene .scene-in::before, .motion-on .scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
-.motion-on .scene-in::before { z-index: 1; background: linear-gradient(rgb(16 38 59 / 0.6), transparent 16%), linear-gradient(0deg, rgb(16 38 59 / 0.75), transparent 45%); }
+.motion-on .scene-in::before { z-index: 1; background: linear-gradient(rgb(16 38 59 / 0.35), transparent 14%), linear-gradient(0deg, rgb(16 38 59 / 0.75), transparent 40%); }
+.motion-on #hearthold .scene-in::before { background: linear-gradient(rgb(9 22 52 / 0.45), transparent 15%), linear-gradient(0deg, rgb(9 22 52 / 0.75), transparent 36%); }
 .motion-on .scene::after { opacity: var(--open, 0); background: linear-gradient(90deg, rgb(16 38 59 / 0.88), rgb(16 38 59 / 0.62) 30%, transparent 56%); }
-.motion-on .words { position: absolute; z-index: 1; left: var(--gutter); top: 50%; width: min(38vw, 40rem); transform: translateY(-50%); opacity: 0; will-change: opacity, transform; }
+.motion-on .words { position: absolute; z-index: 1; left: var(--gutter); inset-block: 0; height: fit-content; margin-block: auto; width: min(38vw, 40rem); opacity: 0; will-change: opacity, transform; }
 .motion-on .words p { text-shadow: 0 1px 3px rgb(16 38 59 / 0.6), 0 2px 24px rgb(16 38 59 / 0.8); }
 .motion-on #island-tycoon h2 { width: min-content; }
 .motion-on .words:not(.live) { pointer-events: none; }
 
 @media (max-aspect-ratio: 95/100) {
-  .motion-on .stage { --strip: 9rem; --lean: 5vw; }
+  .motion-on .stage { --strip: 4.75rem; --lean: 5vw; }
   .motion-on #hearthold { clip-path: polygon(0 0, 100% 0, 100% calc(var(--floor) / 3 + var(--lean) - 3px), 0 calc(var(--floor) / 3 - var(--lean) - 3px)); }
   .motion-on #saigon-cart-clash { clip-path: polygon(0 calc(var(--floor) / 3 - var(--lean) + 3px), 100% calc(var(--floor) / 3 + var(--lean) + 3px), 100% calc(var(--floor) * 2 / 3 + var(--lean) - 3px), 0 calc(var(--floor) * 2 / 3 - var(--lean) - 3px)); }
   .motion-on #island-tycoon { clip-path: polygon(0 calc(var(--floor) * 2 / 3 - var(--lean) + 3px), 100% calc(var(--floor) * 2 / 3 + var(--lean) + 3px), 100% var(--floor), 0 var(--floor)); }
@@ -126,41 +172,97 @@ html:not(.motion-on) #saigon-cart-clash .scene-in { display: none; }
   .motion-on #island-tycoon .art { transform: translateY(20%); }
   .motion-on #island-tycoon .art > * { object-position: 66% 50%; }
   .motion-on .film { left: 0; width: 100%; mask-image: none; }
-  .motion-on .lines { inset: 0 0 var(--strip); font-size: clamp(1.5rem, 8vw, 4rem); white-space: nowrap; }
+  .motion-on .lines { inset: 0 0 var(--strip); font-size: clamp(1.75rem, 8.6vw, 4.5rem); white-space: nowrap; }
   .motion-on .lines span { bottom: calc(66.667% + 1rem); left: var(--gutter); }
   .motion-on .lines span:nth-of-type(2) { bottom: calc(33.333% + 1rem); left: var(--gutter); }
   .motion-on .lines span:nth-of-type(3) { bottom: 1.2rem; left: var(--gutter); }
-  .motion-on .strip { flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem; }
-  .motion-on .words { top: auto; bottom: max(2.25rem, env(safe-area-inset-bottom)); right: var(--gutter); width: auto; transform: none; }
+  .motion-on .strip { gap: 1rem; }
+  .motion-on .words { top: auto; bottom: max(2.25rem, env(safe-area-inset-bottom)); right: var(--gutter); width: auto; margin-block: 0; }
   .motion-on .words h2 img { width: 13rem; }
   .motion-on .words h2 .pixel { width: 13rem; }
   .motion-on #island-tycoon h2 { width: auto; }
   .motion-on .scene-in::before { background: linear-gradient(rgb(16 38 59 / 0.55), transparent 14%); }
+  .motion-on #island-tycoon .scene-in::before { background: linear-gradient(0deg, rgb(16 38 59 / 0.85) var(--strip), transparent calc(var(--strip) + 8rem)); }
   .motion-on .scene::after { background: linear-gradient(0deg, rgb(16 38 59 / 0.94) 22%, transparent 62%); }
   .motion-on .lines br { display: none; }
 }
 
-/* All games */
-.games { background: var(--foam); color: var(--navy); padding: clamp(4.5rem, 9vw, 8rem) var(--gutter); color-scheme: light; }
-.games :focus-visible { outline-color: var(--navy); }
-.grid { list-style: none; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; max-width: 1320px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.75rem) clamp(1rem, 2.2vw, 2rem); }
-.card.large { grid-column: 1 / -1; }
-.card img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 0.9rem; }
-.card.large img { aspect-ratio: 16 / 10; }
-.card h3 { font-size: 1.1875rem; line-height: 1.15; margin-top: 1rem; }
-.card.large h3 { font-size: clamp(1.5rem, 2.3vw, 2.125rem); }
-.card p { margin-top: 0.45rem; max-width: 46ch; }
-.card .status { font-weight: 650; color: #12666a; }
-.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.links a { font-weight: 650; padding: 0.35rem 0; text-underline-offset: 0.25em; }
-.links a:hover { text-decoration-thickness: 2px; }
+/* All games: the slanted cuts of the opening again, now with characters stepping out of the frames */
+.games { --cut: clamp(1.5rem, 4vw, 3.75rem); position: relative; padding: clamp(4.5rem, 8vw, 7.5rem) var(--gutter) clamp(4rem, 8vw, 7rem); background: linear-gradient(#0b1b2b, var(--navy) 60%); overflow: hidden; overflow: clip; }
+.games h2 { font-size: clamp(3.25rem, 8.5vw, 8.5rem); }
+.grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1480px; display: grid; gap: clamp(1rem, 1.6vw, 1.5rem); }
+.card { --mx: 0; --my: 0; --accent: #d9c08f; position: relative; display: flex; align-items: flex-end; min-height: 33rem; }
+.card[data-game='saigon-cart-clash'] { --accent: #f0b08e; }
+.card[data-game='island-tycoon'] { --accent: #a4e0d3; }
+.frame { position: absolute; inset: 0; overflow: hidden; background: var(--deep); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(11 27 43 / 0.94) 8%, rgb(11 27 43 / 0.5) 38%, transparent 66%); }
+.ground { position: absolute; inset: -3%; width: 106%; max-width: none; height: 106%; object-fit: cover; transform: translate(calc(var(--mx) * -8px), calc(var(--my) * -6px)); transition: transform 0.5s ease-out, opacity 0.9s; }
+[data-game='saigon-cart-clash'] .ground { filter: brightness(1.02) saturate(2) contrast(1.28); object-position: 50% 70%; }
+[data-game='island-tycoon'] .ground { object-position: 72% 40%; filter: saturate(1.2) brightness(0.9) contrast(1.14); }
+.ground + .ground { opacity: 0; }
+.card:hover .ground + .ground { opacity: 1; }
+.about { position: relative; z-index: 2; padding: clamp(1.25rem, 2.6vw, 2.5rem); }
+.about h3 { font-size: clamp(2.5rem, 4.3vw, 4rem); }
+.about p { margin-top: 0.6rem; max-width: 34ch; text-shadow: 0 1px 12px rgb(11 27 43 / 0.8); }
+.about .status { font-weight: 650; color: var(--accent); }
+
+.cast { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.figure { position: absolute; bottom: 0; transform: translate(calc(var(--mx) * var(--depth)), calc(var(--my) * var(--depth) * 0.4)); transition: transform 0.5s ease-out; }
+.figure img { height: 100%; width: auto; max-width: none; transform-origin: 50% 100%; filter: saturate(0.78) brightness(0.94) drop-shadow(0 14px 18px rgb(5 12 24 / 0.5)); }
+.vendor img, .ducker img { image-rendering: pixelated; filter: saturate(1.08) brightness(1.06) drop-shadow(0 14px 18px rgb(5 12 24 / 0.5)); }
+.card:not([data-game='hearthold']) .frame::after { background: linear-gradient(0deg, rgb(11 27 43 / 0.92) 6%, rgb(11 27 43 / 0.55) 32%, transparent 54%); }
+.wrecker { height: 24.5rem; right: -3.5rem; bottom: 18.75rem; }
+.captain { display: none; }
+.nailer { height: 9rem; right: 1rem; bottom: 18rem; }
+.keeper { height: 12rem; left: 1.25rem; bottom: 18.5rem; }
+.vendor { height: 21rem; left: 6%; bottom: 17rem; }
+.ducker { height: 8.5rem; right: 9%; bottom: 17rem; }
+.card[data-game='hearthold'] { margin-top: 5.5rem; min-height: 40rem; }
+.card[data-game='saigon-cart-clash'] { margin-top: 2.5rem; min-height: 36rem; }
+
 @media (min-width: 760px) {
-  .grid { grid-template-columns: repeat(4, 1fr); }
-  .card.large { grid-column: span 2; }
-  .card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
-  .card.lead img { aspect-ratio: 1200 / 630; }
-  .card.lead h3 { font-size: clamp(1.75rem, 3.2vw, 3rem); margin-top: 0; }
+  .grid { grid-template-columns: 1fr 1fr; column-gap: 0; }
+  .card { min-height: clamp(27rem, 39vw, 37rem); }
+  .card:first-child { grid-column: 1 / -1; margin-top: clamp(5.5rem, 8.5vw, 8.5rem); min-height: clamp(26rem, 42vw, 40rem); }
+  .card:first-child .frame { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .card:first-child .frame::after { background: linear-gradient(90deg, rgb(11 27 43 / 0.9), rgb(11 27 43 / 0.45) 34%, transparent 58%), linear-gradient(0deg, rgb(11 27 43 / 0.6), transparent 35%); }
+  .card:nth-child(n + 2) { margin-top: 3.5rem; min-height: clamp(30rem, 41vw, 39rem); }
+  /* Pairs share one slanted cut */
+  .card:nth-child(2n):not(:last-child) { margin-right: calc(var(--cut) * -0.5 + 0.5rem); }
+  .card:nth-child(2n):not(:last-child) .frame { clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+  .card:nth-child(2n + 3) { margin-left: calc(var(--cut) * -0.5 + 0.5rem); }
+  .card:nth-child(2n + 3) .frame { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+  .card:nth-child(2n + 3) .about { padding-left: calc(var(--cut) * 0.5 + 2rem); }
+  .wrecker { height: 116%; right: -1%; bottom: 0; }
+  .keeper { height: 50%; left: 53%; bottom: -3%; }
+  .nailer { height: 36%; left: 68%; right: auto; bottom: -5%; }
+  .vendor { height: 64%; left: 14%; right: auto; bottom: 43%; }
+  .ducker { height: 26%; right: 17%; bottom: 43%; }
 }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 2.5rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom)); }
-footer p:first-child { font-weight: 700; }
+@media (min-width: 1060px) { .captain { display: block; height: 64%; left: 37%; bottom: 1%; } }
+
+/* Closed until seen: the frame wipes open, then the characters jump in */
+.cards-on .frame { transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.15, 1); }
+.cards-on .card:not(.in) .frame { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+.cards-on .about { transition: opacity 0.6s 0.5s, translate 0.6s 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.cards-on .card:not(.in) .about { opacity: 0; translate: 0 2rem; }
+.cards-on .card:not(.in) .figure img { opacity: 0; }
+.cards-on .in .figure img { animation: leap 0.75s 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) backwards, breathe 3.2s 1.3s ease-in-out infinite; }
+.cards-on .in .captain img { animation-delay: 0.6s, 1.5s; }
+.cards-on .in .keeper img { animation-delay: 0.7s, 1.9s; }
+.cards-on .in .nailer img, .cards-on .in .ducker img { animation-delay: 0.8s, 1.7s; }
+@keyframes leap { from { opacity: 0; transform: translateY(45%) scale(0.8); } }
+@keyframes breathe { 50% { transform: scale(1.012, 0.985); } }
+/* Without a mouse, night falls over the island by itself */
+@media (hover: none) { .cards-on .in .ground + .ground { animation: nightfall 11s 2s ease-in-out infinite; } }
+@keyframes nightfall { 0%, 25%, 100% { opacity: 0; } 45%, 80% { opacity: 1; } }
+
+/* Footer: a strip of the logo's paper, cut by hand along the top */
+footer {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: -1.1rem; padding: 1.6rem var(--gutter) max(1rem, env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink);
+  font: 900 clamp(1.35rem, 2.2vw, 1.9rem)/1.05 var(--cut-font); letter-spacing: 0.02em; text-transform: uppercase; text-align: right;
+  clip-path: polygon(0 0.9rem, 17% 0.25rem, 38% 1rem, 61% 0.1rem, 83% 0.8rem, 100% 0.2rem, 100% 100%, 0 100%);
+}
+footer .mark img { width: clamp(3.9rem, 5vw, 4.6rem); }

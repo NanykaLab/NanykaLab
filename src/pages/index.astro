@@ -1,22 +1,24 @@
 ---
 import { Image } from 'astro:assets';
-import '@fontsource-variable/archivo/wdth.css';
-import font from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '@fontsource-variable/archivo/index.css';
+import '@fontsource/londrina-solid/latin-900.css';
+import font from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import cutFont from '@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2?url';
 import '../styles/global.css';
+import logo from '../assets/nanykalab-logo.png';
 import boss from '../assets/scenes/hearthold-boss.png';
 import street from '../assets/scenes/hearthold-street.png';
 import market from '../assets/scenes/market.png';
 import island from '../assets/scenes/island.jpg';
 import hearthLogo from '../assets/scenes/hearthold-logo.png';
 import saigonLogo from '../assets/scenes/saigon-logo.png';
+import Card from '../components/Card.astro';
 import Words from '../components/Words.astro';
 import { games } from '../data/games';
 
 const game = (id: string) => games.find((g) => g.id === id)!;
 /** The three games of the opening, in order. Their pictures and motion are in the markup below and in src/scripts. */
 const [hearthold, saigon, tycoon] = ['hearthold', 'saigon-cart-clash', 'island-tycoon'].map(game);
-const large = games.filter((g) => g.large);
-const small = games.filter((g) => !g.large);
 const title = 'NanykaLab: defend the street, rule the market, build the town';
 const description = 'NanykaLab is an independent game studio. Play Hearthold and Saigon Cart Clash now. Island Tycoon is coming soon.';
 const page = new URL('/', Astro.site).href;
@@ -42,7 +44,10 @@ const share = new URL('/share.jpg', Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={page} />
     <meta name="theme-color" content="#10263b" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={cutFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       // Without motion, or without scripts, the page is a plain, complete document.
@@ -54,8 +59,8 @@ const share = new URL('/share.jpg', Astro.site).href;
       <section class="opening" id="opening" aria-label="Three of our games">
         <div class="stage panels">
           <header class="top">
-            <a class="mark" href="/">NanykaLab</a>
-            <a class="skip" href="#games">All games</a>
+            <a class="mark" href="/"><Image src={logo} alt="NanykaLab" width={110} densities={[1, 2, 3]} loading="eager" /></a>
+            <a class="skip" href="#games"><span class="eyes" aria-hidden="true"><i></i><i></i></span>All games</a>
           </header>
 
           <h1 class="lines"><span>Defend <br />the street.</span> <span>Rule <br />the market.</span> <span>Build <br />the town.</span></h1>
@@ -103,32 +108,23 @@ const share = new URL('/share.jpg', Astro.site).href;
 
           <div class="strip">
             <p>NanykaLab is an independent game studio.</p>
-            <a class="button" id="start" href="#games">See the games</a>
+            <a class="button" id="start" href="#games">See the games<svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 3h3.400v11.200l4.300-4.300 2.400 2.400L12 20.800l-8.400-8.500L6 9.900l4.300 4.300z" /></svg></a>
           </div>
         </div>
       </section>
 
       <section class="games" id="games" aria-labelledby="games-title">
-        <h2 id="games-title">All games</h2>
+        <h2 id="games-title">What will you play?</h2>
         <ul class="grid">
-          {[...large, ...small].map((g, i) => (
-            <li class:list={['card', g.large && 'large', i === 0 && 'lead']}>
-              <Image src={g.image} alt={g.alt} widths={g.large ? [480, 900, 1400] : [320, 500]} sizes={i === 0 ? '(min-width: 1400px) 1320px, 94vw' : g.large ? '(min-width: 760px) 48vw, 94vw' : '(min-width: 760px) 24vw, 46vw'} />
-              <div>
-                <h3>{g.title}</h3>
-                <p>{g.line}</p>
-                <p class="status">{g.status}</p>
-                {g.links && <p class="links">{g.links.map((l) => <a href={l.href} aria-label={`${g.title}: ${l.label}`}>{l.label}</a>)}</p>}
-              </div>
-            </li>
-          ))}
+          {games.map((g) => <Card game={g} />)}
         </ul>
       </section>
     </main>
 
-    <footer><p>NanykaLab</p><p>More games are on the way.</p></footer>
+    <footer><p class="mark"><Image src={logo} alt="NanykaLab" width={110} densities={[1, 2, 3]} /></p><p>More games are on the way.</p></footer>
     <script>
       import '../scripts/opening';
+      import '../scripts/cards';
     </script>
   </body>
 </html>

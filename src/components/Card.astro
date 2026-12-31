@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import type { Game } from '../data/games';
+import Buttons from './Buttons.astro';
+import street from '../assets/scenes/hearthold-street.png';
+import market from '../assets/scenes/market.png';
+import day from '../assets/cards/island-day.jpg';
+import night from '../assets/cards/island-night.jpg';
+import wrecker from '../assets/cards/wrecker.png';
+import keeper from '../assets/cards/keeper.png';
+import captain from '../assets/cards/captain.png';
+import nailer from '../assets/cards/nailer.png';
+import vendor from '../assets/cards/vendor.png';
+import ducker from '../assets/cards/ducker.png';
+
+/** One game as a scene: a slanted frame, and characters that step out of it. */
+const { game } = Astro.props as { game: Game };
+
+/** Pictures behind (`back`, the second one fades in on hover) and characters in front. `depth` is how far a character moves with the pointer. */
+const scenes = {
+  hearthold: {
+    back: [street],
+    figures: [
+      { src: wrecker, name: 'wrecker', depth: -14 },
+      { src: captain, name: 'captain', depth: 10 },
+      { src: nailer, name: 'nailer', depth: 24 },
+      { src: keeper, name: 'keeper', depth: 18 },
+    ],
+  },
+  'saigon-cart-clash': {
+    back: [market],
+    figures: [
+      { src: ducker, name: 'ducker', depth: 9 },
+      { src: vendor, name: 'vendor', depth: 20 },
+    ],
+  },
+  'island-tycoon': { back: [day, night], figures: [] },
+};
+/** A new game without a scene of its own still gets its picture from games.ts. */
+const scene = scenes[game.id as keyof typeof scenes] ?? { back: [game.image], figures: [] };
+---
+
+<li class="card" data-game={game.id}>
+  <div class="frame">
+    {scene.back.map((src) => <Image class="ground" src={src} alt="" widths={[640, 1100, 1600]} sizes="(min-width: 760px) 60vw, 100vw" />)}
+  </div>
+  <div class="cast" role="img" aria-label={game.alt}>
+    {scene.figures.map((f) => (
+      <div class:list={['figure', f.name]} style={`--depth:${f.depth}px`}><Image src={f.src} alt="" densities={[1]} /></div>
+    ))}
+  </div>
+  <div class="about">
+    <h3>{game.title}</h3>
+    <p>{game.line}</p>
+    <p class="status">{game.status}</p>
+    {game.links && <Buttons game={game} small />}
+  </div>
+</li>

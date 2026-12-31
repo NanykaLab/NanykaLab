@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource/londrina-solid": "^6.0.0",
     "astro": "^7.5.5",
     "gsap": "^3.15.1"
   },

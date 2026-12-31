@@ -33,6 +33,7 @@ async function start() {
   const s = { a: 100 / 3, b: 200 / 3, strip: 1, f0: 0, f1: 0, f2: 0, slide0: 0, slide1: 0, hoverA: 0, hoverB: 0 };
   const canvas = $<HTMLCanvasElement>('#market');
   const arts = scenes.map((el) => el.querySelector<HTMLElement>('.art')!);
+  const lines = [...document.querySelectorAll<HTMLElement>('.lines span')];
   const insides = scenes.map((el) => el.querySelector<HTMLElement>('.scene-in')!);
   let market: Awaited<ReturnType<typeof createMarket>> | undefined;
   let W = 0, H = 0, strip = 0, tall = false;
@@ -63,6 +64,9 @@ async function start() {
     scenes[0].style.clipPath = cut(null, a);
     scenes[1].style.clipPath = cut(a, b);
     scenes[2].style.clipPath = cut(b, null);
+
+    // The words keep their place inside a panel that leans.
+    [0, s.hoverA, s.hoverB].forEach((by, i) => { lines[i].style.translate = tall ? '' : `${((by / 100) * W).toFixed(1)}px 0`; });
 
     const now = [a > -lean, b > a + 1 && b > -lean && a < long + lean, b < long + lean];
     now.forEach((on, i) => {
@@ -187,5 +191,5 @@ if (moving())
   settled().then(start).catch((error) => {
     console.warn('Motion unavailable, showing the still version.', error);
     root.classList.remove('motion-on');
-    document.querySelectorAll('.scene, .scene .art, .scene-in, .words, .lines, .strip').forEach((el) => el.removeAttribute('style'));
+    document.querySelectorAll('.scene, .scene .art, .scene-in, .words, .lines, .lines span, .strip').forEach((el) => el.removeAttribute('style'));
   });

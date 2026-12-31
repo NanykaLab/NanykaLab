@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 const saigon = { target: 'https://saigon-cart-clash.vercel.app', changeOrigin: true };
 
 export default defineConfig({
+  site: 'https://nanykalab.vercel.app', // change this if the site gets its own domain: shared links need the full address
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'always' },
   vite: {

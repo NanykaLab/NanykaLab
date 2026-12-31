@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import '@fontsource-variable/archivo/wdth.css';
 import font from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '../styles/global.css';
@@ -19,7 +19,8 @@ const large = games.filter((g) => g.large);
 const small = games.filter((g) => !g.large);
 const title = 'NanykaLab: defend the street, rule the market, build the town';
 const description = 'NanykaLab is an independent game studio. Play Hearthold and Saigon Cart Clash now, and see Island Tycoon and more.';
-const share = await getImage({ src: hearthold.image, width: 1200, format: 'jpg' });
+const page = new URL('/', Astro.site).href;
+const share = new URL('/share.jpg', Astro.site).href;
 ---
 
 <!doctype html>
@@ -31,7 +32,15 @@ const share = await getImage({ src: hearthold.image, width: 1200, format: 'jpg' 
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={share.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NanykaLab" />
+    <meta property="og:url" content={page} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Three games side by side: a roaring purple giant, two street vendors fighting at a market, and an island town" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={page} />
     <meta name="theme-color" content="#10263b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />

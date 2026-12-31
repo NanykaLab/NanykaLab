@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/play/saigon-cart-clash", "destination": "/play/saigon-cart-clash/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/play/saigon-cart-clash/", "destination": "https://saigon-cart-clash.vercel.app/" },
+    { "source": "/play/saigon-cart-clash/:path*", "destination": "https://saigon-cart-clash.vercel.app/:path*" },
+    { "source": "/api/room", "destination": "https://saigon-cart-clash.vercel.app/api/room" }
+  ]
+}

@@ -1,0 +1,9 @@
+---
+import type { Game } from '../data/games';
+const { game } = Astro.props as { game: Game };
+---
+
+<p>{game.stop}</p>
+{game.links
+  ? <div class="actions">{game.links.map((l, i) => <a class:list={['button', i > 0 && 'quiet']} href={l.href}>{l.label}</a>)}</div>
+  : <p class="soon">{game.status}</p>}

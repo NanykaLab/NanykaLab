@@ -1,0 +1,125 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '@fontsource-variable/archivo/wdth.css';
+import font from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '../styles/global.css';
+import boss from '../assets/scenes/hearthold-boss.png';
+import street from '../assets/scenes/hearthold-street.png';
+import market from '../assets/scenes/market.png';
+import island from '../assets/scenes/island.jpg';
+import hearthLogo from '../assets/scenes/hearthold-logo.png';
+import saigonLogo from '../assets/scenes/saigon-logo.png';
+import Words from '../components/Words.astro';
+import { games } from '../data/games';
+
+const game = (id: string) => games.find((g) => g.id === id)!;
+/** The three games of the opening, in order. Their pictures and motion are in the markup below and in src/scripts. */
+const [hearthold, saigon, tycoon] = ['hearthold', 'saigon-cart-clash', 'island-tycoon'].map(game);
+const large = games.filter((g) => g.large);
+const small = games.filter((g) => !g.large);
+const title = 'NanykaLab: defend the street, rule the market, build the town';
+const description = 'NanykaLab is an independent game studio. Play Hearthold and Saigon Cart Clash now, and see Island Tycoon and more.';
+const share = await getImage({ src: hearthold.image, width: 1200, format: 'jpg' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share.src} />
+    <meta name="theme-color" content="#10263b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Without motion, or without scripts, the page is a plain, complete document.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-on');
+    </script>
+  </head>
+  <body>
+    <main>
+      <section class="opening" id="opening" aria-label="Three of our games">
+        <div class="stage panels">
+          <header class="top">
+            <a class="mark" href="/">NanykaLab</a>
+            <a class="skip" href="#games">All games</a>
+          </header>
+
+          <h1 class="lines"><span>Defend <br />the street.</span> <span>Rule <br />the market.</span> <span>Build <br />the town.</span></h1>
+
+          <article class="scene" id="hearthold">
+            <div class="scene-in">
+              <Image class="back" src={street} alt="" widths={[900, 1672]} sizes="100vw" loading="lazy" />
+              <div class="art">
+                <div class="film">
+                  <Image src={boss} alt="A masked Keeper stands before a giant roaring purple Hollow on a dark street" widths={[480, 720]} sizes="(max-aspect-ratio: 95/100) 100vw, 44vw" loading="eager" fetchpriority="high" />
+                  <video data-src="/media/hearthold.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                </div>
+              </div>
+            </div>
+            <div class="words">
+              <h2><Image src={hearthLogo} alt={hearthold.title} widths={[445, 890]} sizes="26rem" /></h2>
+              <Words game={hearthold} />
+            </div>
+          </article>
+
+          <article class="scene" id="saigon-cart-clash">
+            <div class="scene-in">
+              <Image class="back" src={market} alt="A market street at dusk, stalls on both sides" widths={[620, 1240]} sizes="100vw" loading="eager" />
+              <canvas class="art" id="market" aria-hidden="true"></canvas>
+            </div>
+            <Image class="still" src={saigon.image} alt={saigon.alt} widths={[640, 1080]} sizes="92vw" loading="lazy" />
+            <div class="words">
+              <h2><Image class="pixel" src={saigonLogo} alt={saigon.title} width={270} format="png" /></h2>
+              <Words game={saigon} />
+            </div>
+          </article>
+
+          <article class="scene" id="island-tycoon">
+            <div class="scene-in">
+              <div class="art">
+                <Image src={island} alt="An island town of purple-roofed houses, market stalls and a pier with sailing boats, seen from above" widths={[640, 900, 1600, 2560]} sizes="100vw" loading="eager" />
+                <video data-src="/media/island.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              </div>
+            </div>
+            <div class="words">
+              <h2>{tycoon.title}</h2>
+              <Words game={tycoon} />
+            </div>
+          </article>
+
+          <div class="strip">
+            <p>NanykaLab is an independent game studio.</p>
+            <a class="button" id="start" href="#games">See the games</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="games" id="games" aria-labelledby="games-title">
+        <h2 id="games-title">All games</h2>
+        <ul class="grid">
+          {[...large, ...small].map((g, i) => (
+            <li class:list={['card', g.large && 'large', i === 0 && 'lead']}>
+              <Image src={g.image} alt={g.alt} widths={g.large ? [480, 900, 1400] : [320, 500]} sizes={i === 0 ? '(min-width: 1400px) 1320px, 94vw' : g.large ? '(min-width: 760px) 48vw, 94vw' : '(min-width: 760px) 24vw, 46vw'} />
+              <div>
+                <h3>{g.title}</h3>
+                <p>{g.line}</p>
+                <p class="status">{g.status}</p>
+                {g.links && <p class="links">{g.links.map((l) => <a href={l.href} aria-label={`${g.title}: ${l.label}`}>{l.label}</a>)}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer><p>NanykaLab</p><p>More games are on the way.</p></footer>
+    <script>
+      import '../scripts/opening';
+    </script>
+  </body>
+</html>

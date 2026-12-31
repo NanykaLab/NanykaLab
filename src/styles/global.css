@@ -1,0 +1,166 @@
+:root {
+  --navy: #10263b;
+  --deep: #0f4470;
+  --lagoon: #1fa6a2;
+  --foam: #f6f3ea;
+  --coral: #ff6b4a;
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure { margin: 0; }
+html { background: var(--navy); -webkit-text-size-adjust: 100%; }
+body {
+  color: var(--foam);
+  font: 400 1.0625rem/1.55 'Archivo Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--foam); outline-offset: 4px; border-radius: 4px; }
+
+h1, h2, h3, .mark { font-stretch: 125%; font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.5vw, 5.75rem); }
+h2 { font-size: clamp(2.25rem, 4.2vw, 4.5rem); }
+h3 { font-size: clamp(1.875rem, 3.5vw, 3.5rem); }
+
+/* Header */
+.top {
+  position: absolute; inset: 0 0 auto; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: max(1.1rem, env(safe-area-inset-top)) var(--gutter) 1.1rem;
+  pointer-events: none;
+}
+.top a { pointer-events: auto; text-decoration: none; padding: 0.6rem 0; }
+.mark { font-size: 1.25rem; }
+.skip { font-weight: 550; text-shadow: 0 1px 10px rgb(16 38 59 / 0.7); }
+.skip:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* Words */
+.words p { margin-top: 1.25rem; max-width: 36ch; font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); line-height: 1.5; }
+.words h2 img { width: min(26rem, 78%); }
+.words h2 .pixel { width: min(337px, 78%); }
+.words .soon { font-weight: 650; }
+.button {
+  display: inline-block; padding: 0.95rem 1.75rem;
+  background: var(--coral); color: var(--navy); border-radius: 0.6rem;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4), background-color 0.2s;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.9rem; }
+.button.quiet { background: var(--foam); }
+.button:hover { transform: translateY(-3px); background: #ff8264; }
+.button.quiet:hover { background: #fff; }
+.button:active { transform: translateY(0); }
+
+/* Plain document: no motion */
+.stage { position: relative; display: grid; gap: clamp(3rem, 7vw, 5.5rem); padding: 7rem var(--gutter) 5rem; }
+.lines span { display: block; }
+.lines br { display: none; }
+.strip { grid-row: 2; }
+.strip .button { margin-top: 1.5rem; }
+.strip p { max-width: 44ch; font-size: 1.1875rem; }
+.scene { display: grid; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.scene img:not(h2 *) { width: 100%; border-radius: 1rem; }
+.film img { max-height: 80vh; object-fit: cover; object-position: 50% 15%; }
+.stage video, .stage canvas, .scene .back { display: none; }
+html:not(.motion-on) #saigon-cart-clash .scene-in { display: none; }
+@media (min-width: 760px) { .scene { grid-template-columns: 1.4fr 1fr; } }
+
+/* The opening: a stage cut into three slanted panels. src/scripts/opening.ts moves the cuts. */
+.motion-on .opening { height: 720vh; }
+.motion-on .stage {
+  --strip: 7rem; --floor: calc(100svh - var(--strip)); --lean: calc(var(--floor) * 0.0575);
+  position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; overflow: hidden; overflow: clip; background: var(--navy);
+}
+.motion-on .scene { position: absolute; inset: 0; display: block; }
+.motion-on #hearthold { clip-path: polygon(0 0, calc(33.333% + var(--lean) - 4px) 0, calc(33.333% - var(--lean) - 4px) var(--floor), 0 var(--floor)); }
+.motion-on #saigon-cart-clash { clip-path: polygon(calc(33.333% + var(--lean) + 4px) 0, calc(66.667% + var(--lean) - 4px) 0, calc(66.667% - var(--lean) - 4px) var(--floor), calc(33.333% - var(--lean) + 4px) var(--floor)); }
+.motion-on #island-tycoon { clip-path: polygon(calc(66.667% + var(--lean) + 4px) 0, 100% 0, 100% var(--floor), calc(66.667% - var(--lean) + 4px) var(--floor)); }
+.motion-on .panels .scene { cursor: pointer; }
+
+.motion-on .scene-in, .motion-on .art, .motion-on .back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.motion-on .scene-in { width: 114%; }
+.motion-on .art, .motion-on .back { width: 87.72%; }
+.motion-on .scene :is(.back, .film img, .art > img, video) { display: block; max-width: none; max-height: none; border-radius: 0; object-fit: cover; }
+.motion-on .scene .back { width: 100%; }
+.motion-on .still { display: none; }
+.motion-on :is(.film, .art) > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.motion-on .scene video { opacity: 0; transition: opacity 0.6s; }
+.motion-on .scene video.ready { opacity: 1; }
+
+.motion-on #hearthold .art { transform: translateX(-59%); }
+.motion-on .film { position: absolute; top: 0; bottom: 0; left: 53%; width: 47%; mask-image: linear-gradient(90deg, transparent, #000 24%); }
+.motion-on .film > :is(img, video) { object-position: 50% 14%; }
+.motion-on #saigon-cart-clash .back { object-position: 50% 78%; filter: brightness(1.2) saturate(1.7) contrast(1.08); }
+.motion-on #market { display: block; opacity: 0; transition: opacity 0.6s; }
+.motion-on #market.ready { opacity: 1; }
+.motion-on #island-tycoon .art { transform: translateX(15%); }
+
+.motion-on .lines { position: absolute; z-index: 3; inset: auto 0 calc(var(--strip) + clamp(1.25rem, 3.5vh, 2.5rem)); pointer-events: none; font-size: clamp(1.75rem, 3.5vw, 4.25rem); }
+.motion-on .lines br { display: inline; }
+.motion-on .lines span { position: absolute; bottom: 0; left: var(--gutter); text-shadow: 0 2px 3px rgb(16 38 59 / 0.55), 0 4px 34px rgb(16 38 59 / 0.9); animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.motion-on .lines span:nth-of-type(2) { left: 33.5%; animation-delay: 0.09s; }
+.motion-on .lines span:nth-of-type(3) { left: 66.5%; animation-delay: 0.18s; }
+@keyframes rise { from { transform: translateY(1.1em); opacity: 0; } }
+
+.motion-on .strip { position: absolute; z-index: 3; inset: auto 0 0; height: var(--strip); padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.motion-on .strip .button { margin: 0; flex: none; }
+
+/* Shade under the words, so they read on any picture */
+.motion-on .scene .scene-in::before, .motion-on .scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.motion-on .scene-in::before { z-index: 1; background: linear-gradient(rgb(16 38 59 / 0.6), transparent 16%), linear-gradient(0deg, rgb(16 38 59 / 0.75), transparent 45%); }
+.motion-on .scene::after { opacity: var(--open, 0); background: linear-gradient(90deg, rgb(16 38 59 / 0.88), rgb(16 38 59 / 0.62) 30%, transparent 56%); }
+.motion-on .words { position: absolute; z-index: 1; left: var(--gutter); top: 50%; width: min(38vw, 40rem); transform: translateY(-50%); opacity: 0; will-change: opacity, transform; }
+.motion-on .words p { text-shadow: 0 1px 3px rgb(16 38 59 / 0.6), 0 2px 24px rgb(16 38 59 / 0.8); }
+.motion-on #island-tycoon h2 { width: min-content; }
+.motion-on .words:not(.live) { pointer-events: none; }
+
+@media (max-aspect-ratio: 95/100) {
+  .motion-on .stage { --strip: 9rem; --lean: 5vw; }
+  .motion-on #hearthold { clip-path: polygon(0 0, 100% 0, 100% calc(var(--floor) / 3 + var(--lean) - 3px), 0 calc(var(--floor) / 3 - var(--lean) - 3px)); }
+  .motion-on #saigon-cart-clash { clip-path: polygon(0 calc(var(--floor) / 3 - var(--lean) + 3px), 100% calc(var(--floor) / 3 + var(--lean) + 3px), 100% calc(var(--floor) * 2 / 3 + var(--lean) - 3px), 0 calc(var(--floor) * 2 / 3 - var(--lean) - 3px)); }
+  .motion-on #island-tycoon { clip-path: polygon(0 calc(var(--floor) * 2 / 3 - var(--lean) + 3px), 100% calc(var(--floor) * 2 / 3 + var(--lean) + 3px), 100% var(--floor), 0 var(--floor)); }
+  .motion-on #hearthold .art { transform: none; }
+  .motion-on #island-tycoon .art { transform: translateY(20%); }
+  .motion-on #island-tycoon .art > * { object-position: 66% 50%; }
+  .motion-on .film { left: 0; width: 100%; mask-image: none; }
+  .motion-on .lines { inset: 0 0 var(--strip); font-size: clamp(1.5rem, 8vw, 4rem); white-space: nowrap; }
+  .motion-on .lines span { bottom: calc(66.667% + 1rem); left: var(--gutter); }
+  .motion-on .lines span:nth-of-type(2) { bottom: calc(33.333% + 1rem); left: var(--gutter); }
+  .motion-on .lines span:nth-of-type(3) { bottom: 1.2rem; left: var(--gutter); }
+  .motion-on .strip { flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem; }
+  .motion-on .words { top: auto; bottom: max(2.25rem, env(safe-area-inset-bottom)); right: var(--gutter); width: auto; transform: none; }
+  .motion-on .words h2 img { width: 13rem; }
+  .motion-on .words h2 .pixel { width: 13rem; }
+  .motion-on #island-tycoon h2 { width: auto; }
+  .motion-on .scene-in::before { background: linear-gradient(rgb(16 38 59 / 0.55), transparent 14%); }
+  .motion-on .scene::after { background: linear-gradient(0deg, rgb(16 38 59 / 0.94) 22%, transparent 62%); }
+  .motion-on .lines br { display: none; }
+}
+
+/* All games */
+.games { background: var(--foam); color: var(--navy); padding: clamp(4.5rem, 9vw, 8rem) var(--gutter); color-scheme: light; }
+.games :focus-visible { outline-color: var(--navy); }
+.grid { list-style: none; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; max-width: 1320px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.75rem) clamp(1rem, 2.2vw, 2rem); }
+.card.large { grid-column: 1 / -1; }
+.card img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 0.9rem; }
+.card.large img { aspect-ratio: 16 / 10; }
+.card h3 { font-size: 1.1875rem; line-height: 1.15; margin-top: 1rem; }
+.card.large h3 { font-size: clamp(1.5rem, 2.3vw, 2.125rem); }
+.card p { margin-top: 0.45rem; max-width: 46ch; }
+.card .status { font-weight: 650; color: #12666a; }
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.links a { font-weight: 650; padding: 0.35rem 0; text-underline-offset: 0.25em; }
+.links a:hover { text-decoration-thickness: 2px; }
+@media (min-width: 760px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+  .card.large { grid-column: span 2; }
+  .card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+  .card.lead img { aspect-ratio: 1200 / 630; }
+  .card.lead h3 { font-size: clamp(1.75rem, 3.2vw, 3rem); margin-top: 0; }
+}
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 2.5rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom)); }
+footer p:first-child { font-weight: 700; }

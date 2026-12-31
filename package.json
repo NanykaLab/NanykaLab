@@ -1,0 +1,19 @@
+{
+  "name": "nanykalab-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "astro": "^7.5.5",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

@@ -32,7 +32,7 @@ export const games: Game[] = [
     image: hearthold,
     alt: 'Hearthold: a masked Keeper and a crew of small robots run from a giant purple Hollow',
     links: [
-      { label: 'App Store', href: 'https://apps.apple.com/us/app/hearthold/id6832479390' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6832479390' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.nanykalab.hearthold' },
     ],
     large: true,
@@ -53,7 +53,7 @@ export const games: Game[] = [
     id: 'island-tycoon',
     title: 'Island Tycoon',
     line: 'Raise land from the sea and build a street people want to live on.',
-    status: 'In development for PC and Mac',
+    status: 'Coming soon to PC and Mac',
     image: islandTycoon,
     alt: 'Island Tycoon: an island town with purple roofs, fields, a fountain and a pier, seen from above',
     large: true,
